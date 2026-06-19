@@ -1,0 +1,62 @@
+{
+  "name": "NavVega",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "react-native start",
+    "build:debug": "react-native build-vega --build-type Debug",
+    "build:release": "react-native build-vega --build-type Release",
+    "build": "react-native build-vega --build-type Debug"
+  },
+  "dependencies": {
+    "@amazon-devices/react-native-gesture-handler": "~2.0.1",
+    "@amazon-devices/react-native-kepler": "^2.0.0",
+    "@amazon-devices/react-native-safe-area-context": "~2.0.1",
+    "@amazon-devices/react-native-screens": "~2.0.1",
+    "@amazon-devices/react-navigation__core": "~2.0.1",
+    "@amazon-devices/react-navigation__devtools": "~2.0.1",
+    "@amazon-devices/react-navigation__elements": "~2.0.1",
+    "@amazon-devices/react-navigation__material-top-tabs": "~2.0.1",
+    "@amazon-devices/react-navigation__native": "~2.0.1",
+    "@amazon-devices/react-navigation__routers": "~2.0.1",
+    "@react-navigation/core": "6.4.10",
+    "@react-navigation/devtools": "6.0.20",
+    "@react-navigation/elements": "1.3.20",
+    "@react-navigation/material-top-tabs": "6.6.5",
+    "@react-navigation/native": "6.1.9",
+    "@react-navigation/routers": "6.1.9",
+    "react": "18.2.0",
+    "react-native": "0.72.0",
+    "react-native-gesture-handler": "2.13.0",
+    "react-native-safe-area-context": "3.2.0",
+    "react-native-screens": "3.25.0",
+    "@amazon-devices/react-navigation__react-native-tab-view": "~2.0.1",
+    "@react-navigation/native-stack": "6.9.15",
+    "@amazon-devices/react-navigation__native-stack": "~2.0.1",
+    "@react-navigation/drawer": "6.6.5",
+    "@amazon-devices/react-navigation__drawer": "~2.0.1",
+    "@amazon-devices/keplerscript-react-native-reanimated": "~2.0.1",
+    "react-native-reanimated": "2.1.0"
+  },
+  "devDependencies": {
+    "@amazon-devices/kepler-cli-platform": "^0",
+    "@amazon-devices/kepler-module-resolver-preset": "~0.1.15",
+    "@babel/plugin-transform-class-properties": "^7.29.7",
+    "@babel/plugin-transform-export-namespace-from": "^7.29.7",
+    "@babel/plugin-transform-private-methods": "^7.29.7",
+    "@babel/plugin-transform-private-property-in-object": "^7.29.7",
+    "@react-native-community/cli": "11.3.2",
+    "@react-native/metro-config": "^0.72.6",
+    "babel-plugin-module-resolver": "^5.0.0",
+    "metro-react-native-babel-preset": "^0.76.5",
+    "typescript": "4.8.4"
+  },
+  "kepler": {
+    "projectType": "application",
+    "appName": "FremkitHarness",
+    "targets": [
+      "tv"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { NavigationContainer, useNavigationContainerRef } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import { useReduxDevToolsExtension } from '@react-navigation/devtools';
+
+/**
+ * Combined react-navigation demo. One navigator app exercises the whole family:
+ *   - @react-navigation/native       (NavigationContainer)
+ *   - @react-navigation/drawer        (outer drawer)
+ *   - @react-navigation/material-top-tabs (inner swipeable tabs → react-native-pager-view)
+ *   - @react-navigation/devtools      (useReduxDevToolsExtension hook)
+ *   - transitive: /core, /routers, /elements, react-native-screens,
+ *     react-native-safe-area-context, react-native-gesture-handler, react-native-reanimated
+ */
+const Drawer = createDrawerNavigator();
+const Tabs = createMaterialTopTabNavigator();
+
+function Screen({ name, color }: { name: string; color: string }) {
+  return (
+    <View style={[styles.screen, { backgroundColor: color }]}>
+      <Text style={styles.screenText}>{name}</Text>
+    </View>
+  );
+}
+
+function TabsScreen() {
+  return (
+    <Tabs.Navigator
+      screenOptions={{
+        tabBarStyle: { backgroundColor: '#16213e' },
+        tabBarActiveTintColor: '#60a5fa',
+        tabBarInactiveTintColor: '#94a3b8',
+        tabBarIndicatorStyle: { backgroundColor: '#60a5fa' },
+      }}
+    >
+      <Tabs.Screen name="Overview">
+        {() => <Screen name="Top Tab: Overview" color="#1a1a2e" />}
+      </Tabs.Screen>
+      <Tabs.Screen name="Details">
+        {() => <Screen name="Top Tab: Details" color="#202040" />}
+      </Tabs.Screen>
+      <Tabs.Screen name="Activity">
+        {() => <Screen name="Top Tab: Activity" color="#24244a" />}
+      </Tabs.Screen>
+    </Tabs.Navigator>
+  );
+}
+
+export default function App() {
+  const navRef = useNavigationContainerRef();
+  useReduxDevToolsExtension(navRef);
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer ref={navRef}>
+        <Drawer.Navigator
+          screenOptions={{
+            headerStyle: { backgroundColor: '#16213e' },
+            headerTintColor: '#e0e0e0',
+            drawerActiveTintColor: '#60a5fa',
+            drawerInactiveTintColor: '#94a3b8',
+            drawerStyle: { backgroundColor: '#16213e' },
+          }}
+        >
+          <Drawer.Screen name="Home (Tabs)" component={TabsScreen} />
+          <Drawer.Screen name="Settings">
+            {() => <Screen name="Drawer: Settings" color="#1a1a2e" />}
+          </Drawer.Screen>
+        </Drawer.Navigator>
+      </NavigationContainer>
+    </GestureHandlerRootView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  screenText: { color: '#e0e0e0', fontSize: 20, fontWeight: '600' },
+});
