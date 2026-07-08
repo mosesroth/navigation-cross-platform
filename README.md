@@ -1,7 +1,7 @@
 # React Navigation on Fire OS **and** Vega
 
 A **React Navigation** app — drawer + material top tabs — running on both Amazon TV
-platforms: **Fire OS** (Android-based) and **Vega** (Amazon's Kepler OS). One app
+platforms: **Fire OS** (Android-based) and **Vega**. One app
 exercises most of the family at once:
 
 - `@react-navigation/native` (container)
@@ -41,13 +41,13 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 > compiles its `.so` from source, so for a 64-bit device set
 > `reactNativeArchitectures=arm64-v8a` (or both) in `android/gradle.properties`.
 
-## Vega (Kepler)
+## Vega
 
 Vega needs the VMRP preset, the v6 `@amazon-devices/react-navigation__*` ports, and a
 **Release** build. The subtle part is **reanimated** (the drawer depends on it):
 
 - The drawer port peer-depends on **`@amazon-devices/keplerscript-react-native-reanimated`**
-  (Kepler's own reanimated fork), whose VMRP alias target is
+  (Vega's own reanimated fork), whose VMRP alias target is
   **`react-native-reanimated@2.1.0`** — so upstream reanimated must be pinned to **exactly
   2.1.0**. VMRP only swaps an import on an *exact* version match.
 - ⚠️ A wrong pin (e.g. `3.5.4`) does **not** fail the build — VMRP silently logs
